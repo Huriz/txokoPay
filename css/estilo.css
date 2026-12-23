@@ -1,0 +1,226 @@
+/* txokoPay · web pública. Móvil primero; sin fuentes externas. */
+:root{
+  --tinta:#1f2d3d;        /* azul noche del logo */
+  --tinta-2:#46566a;
+  --naranja:#d9693a;      /* el «Pay» del logo */
+  --naranja-osc:#b4532a;  /* para texto naranja sobre claro (contraste AA) */
+  --crema:#fbf7f1;
+  --arena:#f3ebdf;
+  --linea:#e6dccd;
+  --blanco:#fff;
+  --verde:#2f7a4f;
+  --radio:18px;
+  --sombra:0 10px 30px rgba(31,45,61,.10), 0 2px 6px rgba(31,45,61,.06);
+  --ancho:1160px;
+  font-size:100%;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--naranja-osc)}
+a:hover{color:var(--tinta)}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:6px}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0 0 1em}
+.envoltorio{max-width:var(--ancho);margin:0 auto;padding:0 20px}
+.saltar{position:absolute;left:-999px;top:8px;background:var(--tinta);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
+.saltar:focus{left:8px}
+.pay{color:var(--naranja)}
+.antetitulo{display:inline-block;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--naranja-osc);margin-bottom:.6em}
+.intro{font-size:1.15rem;color:var(--tinta-2);max-width:46em}
+
+/* Botones */
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:1.05rem;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s,box-shadow .15s}
+.boton:hover{transform:translateY(-1px)}
+.boton.principal{background:var(--naranja-osc);color:#fff;box-shadow:0 6px 16px rgba(180,83,42,.28)}
+.boton.principal:hover{background:#9c4522;color:#fff}
+.boton.secundario{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.boton.secundario:hover{background:var(--tinta);color:#fff}
+.boton svg{width:20px;height:20px}
+
+/* Cabecera */
+.cabecera{position:sticky;top:0;z-index:50;background:rgba(251,247,241,.92);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--linea)}
+.cabecera .envoltorio{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.marca img{height:34px;width:auto}
+.menu-boton{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;border:1px solid var(--linea);background:var(--blanco);color:var(--tinta);cursor:pointer}
+.menu-boton svg{width:24px;height:24px}
+.navegacion{display:none;position:absolute;left:0;right:0;top:100%;background:var(--crema);border-bottom:1px solid var(--linea);padding:8px 20px 20px}
+.navegacion.abierta{display:block}
+.navegacion ul{list-style:none;margin:0;padding:0}
+.navegacion li a{display:block;padding:12px 4px;font-weight:600;color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--linea)}
+.navegacion .boton{margin-top:14px;width:100%}
+@media (min-width:900px){
+  .menu-boton{display:none}
+  .navegacion{display:flex!important;position:static;align-items:center;gap:22px;padding:0;background:none;border:0}
+  .navegacion ul{display:flex;gap:22px}
+  .navegacion li a{border:0;padding:6px 0;font-size:.98rem}
+  .navegacion li a:hover{color:var(--naranja-osc)}
+  .navegacion .boton{margin:0;width:auto;min-height:44px;padding:0 20px;font-size:.98rem}
+}
+
+/* Portada */
+.portada{padding:48px 0 64px;background:radial-gradient(1200px 500px at 85% -10%,rgba(217,105,58,.16),transparent 60%),radial-gradient(900px 400px at -10% 110%,rgba(31,45,61,.08),transparent 60%)}
+.portada .envoltorio{display:grid;gap:40px;align-items:center}
+.portada h1 .pay{display:inline}
+.portada .intro{margin-bottom:1.4em}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.sellos{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--tinta-2);font-size:.95rem}
+.sellos li{display:flex;align-items:center;gap:6px}
+.sellos svg{width:18px;height:18px;color:var(--verde);flex:none}
+.escaparate{position:relative;padding-bottom:40px}
+.pantalla{background:var(--tinta);padding:10px;border-radius:20px;box-shadow:var(--sombra)}
+.pantalla img{border-radius:12px}
+.telefono{position:absolute;right:-6px;bottom:0;width:30%;min-width:110px;background:var(--tinta);padding:6px;border-radius:24px;box-shadow:0 18px 40px rgba(31,45,61,.30)}
+.telefono img{border-radius:18px}
+@media (min-width:980px){
+  .portada{padding:72px 0 88px}
+  .portada .envoltorio{grid-template-columns:1.02fr 1fr}
+}
+
+/* Franja de ideas */
+.ideas{background:var(--tinta);color:#f4efe7}
+.ideas ul{list-style:none;margin:0;padding:28px 0;display:grid;gap:18px}
+.ideas li{display:flex;gap:14px;align-items:flex-start}
+.ideas svg{width:30px;height:30px;color:#f0a27e;flex:none;margin-top:2px}
+.ideas b{display:block;color:#fff}
+.ideas span{color:#cfd6de;font-size:.98rem}
+@media (min-width:760px){.ideas ul{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.ideas ul{grid-template-columns:repeat(4,1fr)}}
+
+/* Secciones */
+.seccion{padding:72px 0}
+.seccion.arena{background:var(--arena)}
+.cabeza{max-width:760px;margin-bottom:36px}
+
+/* Quién lo usa */
+.quienes{display:grid;gap:16px}
+.quien{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:22px}
+.quien h3{display:flex;align-items:center;gap:10px}
+.quien h3 svg{width:28px;height:28px;color:var(--naranja-osc)}
+.quien p{margin:0;color:var(--tinta-2)}
+@media (min-width:760px){.quienes{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.quienes{grid-template-columns:repeat(4,1fr)}}
+
+/* Funciones */
+.grupo-funciones{margin-top:44px}
+.grupo-funciones>h3{font-size:1.35rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.grupo-funciones>h3::before{content:"";width:28px;height:4px;border-radius:4px;background:var(--naranja)}
+.tarjetas{display:grid;gap:16px}
+@media (min-width:700px){.tarjetas{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.tarjetas{grid-template-columns:repeat(3,1fr)}}
+.tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:24px;box-shadow:0 1px 0 rgba(31,45,61,.03)}
+.tarjeta .icono{width:52px;height:52px;border-radius:14px;background:#fbe6dc;color:var(--naranja-osc);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.tarjeta .icono svg{width:28px;height:28px}
+.tarjeta p{color:var(--tinta-2);margin:0}
+.tarjeta ul{margin:.6em 0 0;padding-left:1.1em;color:var(--tinta-2)}
+.tarjeta li{margin:.2em 0}
+
+/* Galería */
+.galeria{display:grid;gap:22px}
+.galeria figure{margin:0;background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:12px;box-shadow:var(--sombra)}
+.galeria img{border-radius:10px;border:1px solid var(--linea)}
+.galeria figcaption{padding:12px 6px 4px;color:var(--tinta-2);font-size:.98rem}
+.galeria figcaption b{color:var(--tinta)}
+@media (min-width:860px){.galeria{grid-template-columns:repeat(2,1fr)}}
+.nota{font-size:.92rem;color:var(--tinta-2)}
+
+/* Reservas online */
+.dos{display:grid;gap:36px;align-items:center}
+@media (min-width:900px){.dos{grid-template-columns:1.1fr .9fr}}
+.lista-ok{list-style:none;padding:0;margin:0 0 1.4em}
+.lista-ok li{position:relative;padding-left:34px;margin:.7em 0}
+.lista-ok li::before{content:"";position:absolute;left:0;top:.25em;width:22px;height:22px;border-radius:50%;background:#e3f1e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f7a4f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.movil-marco{max-width:300px;margin:0 auto;background:var(--tinta);padding:8px;border-radius:34px;box-shadow:var(--sombra)}
+.movil-marco img{border-radius:27px}
+
+/* Pasos */
+.pasos{list-style:none;padding:0;margin:0;display:grid;gap:16px;counter-reset:paso}
+.pasos li{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:24px 24px 24px 84px;position:relative;counter-increment:paso}
+.pasos li::before{content:counter(paso);position:absolute;left:22px;top:22px;width:44px;height:44px;border-radius:50%;background:var(--tinta);color:#fff;font-weight:800;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.pasos p{margin:0;color:var(--tinta-2)}
+@media (min-width:900px){.pasos{grid-template-columns:repeat(2,1fr)}}
+
+/* Principios */
+.principios{display:grid;gap:16px}
+@media (min-width:760px){.principios{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.principios{grid-template-columns:repeat(3,1fr)}}
+.principio{border-left:4px solid var(--naranja);padding:4px 0 4px 18px}
+.principio p{margin:0;color:var(--tinta-2)}
+
+/* Preguntas */
+.preguntas{max-width:860px}
+.preguntas details{background:var(--blanco);border:1px solid var(--linea);border-radius:14px;margin-bottom:10px}
+.preguntas summary{cursor:pointer;list-style:none;padding:18px 52px 18px 20px;font-weight:700;position:relative}
+.preguntas summary::-webkit-details-marker{display:none}
+.preguntas summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:1.5rem;color:var(--naranja-osc);font-weight:400}
+.preguntas details[open] summary::after{content:"–"}
+.preguntas details p{padding:0 20px 18px;margin:0;color:var(--tinta-2)}
+
+/* Contacto */
+.contacto{text-align:center;max-width:760px;margin:0 auto}
+.contacto .acciones{justify-content:center}
+.correo-grande{font-size:clamp(1.25rem,4.5vw,1.8rem);font-weight:800;word-break:break-word}
+.redes{display:flex;justify-content:center;gap:12px;margin-top:22px}
+.redes a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--linea);background:var(--blanco);color:var(--tinta);text-decoration:none;font-weight:600}
+.redes svg{width:22px;height:22px}
+.redes .pendiente{opacity:.65}
+
+/* Pie */
+.pie{background:#18232f;color:#b9c3cd;padding:40px 0;font-size:.95rem}
+.pie .envoltorio{display:grid;gap:22px}
+.pie a{color:#fff}
+.pie .marca{color:#fff}
+.pie ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+@media (min-width:900px){.pie .envoltorio{grid-template-columns:1.3fr 1fr 1fr;align-items:start}}
+
+/* Móvil: tarjetas más compactas (icono a la izquierda del título) */
+@media (max-width:699px){
+  .seccion{padding:56px 0}
+  .tarjeta{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:18px}
+  .tarjeta .icono{width:44px;height:44px;margin:0;border-radius:12px}
+  .tarjeta .icono svg{width:24px;height:24px}
+  .tarjeta h3{align-self:center;margin:0}
+  .tarjeta p{grid-column:1 / -1;margin-top:10px}
+}
+
+/* Visor de capturas con pestañas */
+.visor .pestanas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.visor .pestanas button{font:inherit;font-weight:700;font-size:.95rem;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--linea);background:var(--blanco);color:var(--tinta);cursor:pointer}
+.visor .pestanas button[aria-selected="true"]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.visor figure{margin:0;background:var(--tinta);padding:10px;border-radius:20px;box-shadow:var(--sombra)}
+.visor figure img{border-radius:12px;width:100%}
+.visor figcaption{color:#e8edf2;padding:12px 6px 4px;font-size:1rem}
+.sin-js .visor figure[hidden]{display:block}
+.sin-js .visor .pestanas{display:none}
+.sin-js .visor figure+figure{margin-top:20px}
+/* Funciones: cuatro columnas en pantallas anchas */
+@media (min-width:1100px){#funciones .tarjetas{grid-template-columns:repeat(4,1fr)}}
+.tarjeta h3{font-size:1.1rem}
+/* Móvil: funciones en dos columnas, compactas */
+@media (max-width:699px){
+  #funciones .tarjetas{grid-template-columns:1fr 1fr;gap:10px}
+  #funciones .tarjeta{display:block;padding:14px}
+  #funciones .tarjeta .icono{width:36px;height:36px;margin-bottom:8px}
+  #funciones .tarjeta .icono svg{width:20px;height:20px}
+  #funciones .tarjeta h3{font-size:1rem;margin-bottom:4px}
+  #funciones .tarjeta p{font-size:.9rem;line-height:1.45;margin:0}
+}
+/* Marcas ✓ de la portada: una por línea, alineadas */
+.sellos{flex-direction:column;gap:8px}
+/* Funciones: 18 tarjetas en rejilla sin filas cojas (6 / 3 / 2 columnas) */
+@media (min-width:700px){#funciones .tarjetas{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){#funciones .tarjetas{grid-template-columns:repeat(6,1fr);gap:12px}}
+#funciones .tarjeta h3{font-size:1.02rem;line-height:1.2}
+#funciones .tarjeta p{line-height:1.4}
+/* Reservas online: tres móviles en fila */
+.moviles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.moviles .movil-marco{max-width:none;margin:0;padding:5px;border-radius:20px}
+.moviles .movil-marco img{border-radius:16px}
+.moviles .movil-marco:nth-child(2){margin-top:28px}
+@media (max-width:699px){.moviles{gap:8px}.moviles .movil-marco{padding:3px;border-radius:14px}.moviles .movil-marco img{border-radius:11px}.moviles .movil-marco:nth-child(2){margin-top:16px}}
