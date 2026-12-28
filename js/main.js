@@ -1,4 +1,4 @@
-/* txokoPay · web pública: menú del móvil, pestañas de las capturas y año del pie. */
+/* txokoPay · web pública: menú del móvil, fotos que se agrandan y año del pie. */
 (function () {
   document.documentElement.classList.remove('sin-js');
   var boton = document.querySelector('.menu-boton');
@@ -14,25 +14,20 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('abierta')) { cerrar(); boton.focus(); } });
   }
 
-  // Pestañas del visor de capturas (con flechas del teclado)
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.visor [role="tab"]'));
-  var elegir = function (t, foco) {
-    tabs.forEach(function (x) {
-      var si = x === t;
-      x.setAttribute('aria-selected', si ? 'true' : 'false');
-      x.tabIndex = si ? 0 : -1;
-      document.getElementById(x.getAttribute('aria-controls')).hidden = !si;
+  // Fotos: al tocarlas se ven en grande; se cierran tocando en cualquier sitio o con Escape
+  var lupa = document.querySelector('.lupa');
+  if (lupa && lupa.showModal) {
+    var grande = lupa.querySelector('img'), pie = lupa.querySelector('p');
+    document.querySelectorAll('.ampliar').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var foto = b.querySelector('img'), texto = b.parentNode.querySelector('figcaption span');
+        grande.src = foto.src; grande.alt = foto.alt;
+        pie.textContent = texto ? texto.textContent : '';
+        lupa.showModal();
+      });
     });
-    if (foco) t.focus();
-  };
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { elegir(t); });
-    t.addEventListener('keydown', function (e) {
-      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
-      if (j === null) return;
-      e.preventDefault(); elegir(tabs[(j + tabs.length) % tabs.length], true);
-    });
-  });
+    lupa.addEventListener('click', function () { lupa.close(); });
+  }
 
   var anio = document.getElementById('anio');
   if (anio) anio.textContent = new Date().getFullYear();
