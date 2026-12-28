@@ -237,4 +237,3 @@ p{margin:0 0 1em}
 .necesidades span{color:var(--tinta-2);font-size:.95rem}
 @media (max-width:899px){.necesidades li:last-child{grid-column:1 / -1}}
 @media (min-width:900px){.necesidades{grid-template-columns:repeat(5,1fr)}}
-.pronto{display:inline-block;vertical-align:middle;background:#fbe6dc;color:#8a3b1a;font-size:.75rem;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px}
