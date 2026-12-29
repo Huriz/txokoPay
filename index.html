@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>txokoPay · Programa para sociedades gastronómicas y txokos</title>
-<meta name="description" content="Programa para gestionar una sociedad gastronómica o txoko: TPV táctil, saldo de los socios, reservas online, caja, almacén y limpieza.">
+<meta name="description" content="Programa completo para gestionar una sociedad gastronómica o txoko: TPV táctil, saldo de los socios, reservas online, ingresos, gastos con IA, almacén, inventario, estadísticas y limpieza.">
 <meta name="google-site-verification" content="th3TTwO-KIk5NYmkMYoTSkyZR1y6ChVUsnpVDP8WCz0">
 <meta name="theme-color" content="#1f2d3d">
 <link rel="canonical" href="https://txokopay.com/">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="txokoPay">
 <meta property="og:title" content="txokoPay · El programa de tu sociedad gastronómica">
-<meta property="og:description" content="TPV táctil para los socios, reservas desde el móvil y un panel sencillo para la junta: socios, dinero y almacén en un solo sitio.">
+<meta property="og:description" content="TPV táctil y reservas para los socios. Dinero, gastos con IA, almacén y estadísticas en la Administración.">
 <meta property="og:url" content="https://txokopay.com/">
 <meta property="og:image" content="https://txokopay.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,9 +20,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/estilo.css?3">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"txokoPay","url":"https://txokopay.com/","image":"https://txokopay.com/img/og.jpg","applicationCategory":"BusinessApplication","operatingSystem":"Windows","inLanguage":"es","description":"Programa para gestionar sociedades gastronómicas y txokos: TPV táctil, saldo de los socios, reservas online, caja, almacén y limpieza."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"txokoPay","url":"https://txokopay.com/","image":"https://txokopay.com/img/og.jpg","applicationCategory":"BusinessApplication","operatingSystem":"Windows","inLanguage":"es","description":"Programa completo para gestionar una sociedad gastronómica o txoko: TPV táctil, saldo de los socios, reservas online, ingresos, gastos con IA, almacén, inventario, estadísticas y limpieza.","featureList":["TPV táctil","TPV en el móvil","Saldo de los socios","Reservas online","Fichaje de limpieza con QR","Ingresos en efectivo y banco","Gastos con lectura de facturas por IA","Resumen de ingresos y gastos","Estadísticas","Entradas de almacén","Inventario","Recuento de vidrio","Avisos por correo y WhatsApp","Permisos por usuario","Auditoría","Copias de seguridad"]}
 </script>
 </head>
 <body>
@@ -71,7 +71,7 @@
 
 <header class="cabecera">
   <div class="envoltorio">
-    <a class="marca" href="#inicio" aria-label="txokoPay, ir al inicio">
+    <a class="marca" href="index.html" aria-label="txokoPay, ir al inicio">
       <img src="img/logo-txp.png" alt="" width="70" height="34">
       <span>txoko<span class="pay">Pay</span></span>
     </a>
@@ -80,13 +80,12 @@
     </button>
     <nav class="navegacion" id="navegacion" aria-label="Principal">
       <ul>
-        <li><a href="#capturas">Así se ve</a></li>
-        <li><a href="#funciones">Funciones</a></li>
-        <li><a href="#tpv-movil">TPV Móvil</a></li>
-        <li><a href="#reservas-online">Reservas online</a></li>
-        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="tpv.html">TPV</a></li>
+        <li><a href="administracion.html">Administración</a></li>
+        <li><a href="index.html#preguntas">Preguntas</a></li>
       </ul>
-      <a class="boton principal" href="#contacto">Contacto</a>
+      <a class="boton principal" href="index.html#contacto">Contacto</a>
     </nav>
   </div>
 </header>
@@ -99,7 +98,7 @@
     <div>
       <span class="antetitulo">Para sociedades gastronómicas</span>
       <h1>El programa de tu <span class="pay">txoko</span>, sencillo para todos</h1>
-      <p class="intro">Programa para sociedades gastronómicas: los socios apuntan y pagan en una TPV táctil, reservan desde el móvil, y la junta lo lleva todo desde un panel claro.</p>
+      <p class="intro">Programa para sociedades gastronómicas: los socios apuntan y pagan en una TPV táctil, reservan desde el móvil, y todo lo demás se lleva desde el panel de Administración.</p>
       <div class="acciones">
         <a class="boton principal" href="#funciones">Ver funciones</a>
         <a class="boton secundario" href="#contacto">Contacto</a>
@@ -121,6 +120,41 @@
   </div>
 </section>
 
+<!-- FUNCIONES -->
+<section class="seccion" id="funciones">
+  <div class="envoltorio">
+    <div class="cabeza">
+      <span class="antetitulo">Funciones</span>
+      <h2>TPV fácil, Administración completa</h2>
+      <p class="intro">El socio ve cuatro botones grandes. Detrás, en la Administración, se lleva el dinero, los socios y el almacén.</p>
+    </div>
+    <div class="puertas">
+      <article class="puerta">
+        <h3><svg aria-hidden="true"><use href="#i-touch"/></svg>TPV</h3>
+        <p>La TPV del txoko, las reservas y la limpieza.</p>
+        <ul class="lista-ok">
+          <li>TPV táctil con botones grandes y saldo de cada socio</li>
+          <li>Dividir la cuenta y apuntar desde el móvil</li>
+          <li>Reservas en el txoko y desde casa</li>
+          <li>Fichaje de la limpieza con un QR</li>
+        </ul>
+        <a class="boton principal" href="tpv.html">Ver la TPV y las reservas</a>
+      </article>
+      <article class="puerta">
+        <h3><svg aria-hidden="true"><use href="#i-house"/></svg>Administración</h3>
+        <p>El panel para llevar la sociedad entera.</p>
+        <ul class="lista-ok">
+          <li>Gastos con IA: subes la factura y se rellena sola</li>
+          <li>Ingresos, resumen del mes y estadísticas</li>
+          <li>Almacén, inventario y recuento de vidrio</li>
+          <li>Permisos, auditoría y copias de seguridad</li>
+        </ul>
+        <a class="boton principal" href="administracion.html">Ver la Administración</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- CAPTURAS -->
 <section class="seccion arena" id="capturas">
   <div class="envoltorio">
@@ -131,99 +165,27 @@
     </div>
     <div class="galeria">
       <figure><button type="button" class="ampliar"><img src="img/tpv-consumo.jpg?2" width="1600" height="1280" loading="lazy" alt="TPV en Aperitivos: grupos con su dibujo, botones con precio y el ticket en una pizarra oscura."></button><figcaption><b>Ticket</b><span>Tocas lo que coges y el ticket se escribe en la pizarra.</span></figcaption></figure>
-      <figure><button type="button" class="ampliar"><img src="img/tpv-cantidad.jpg?2" width="1600" height="1280" loading="lazy" alt="Teclado de números grandes para poner la cantidad: 6 cervezas."></button><figcaption><b>Cantidad</b><span>Tocas «Cerveza Keler», pones 6 y listo.</span></figcaption></figure>
-      <figure><button type="button" class="ampliar"><img src="img/tpv-dividir.jpg?2" width="1600" height="1280" loading="lazy" alt="Ventana «¿Cuántos sois?» con 4 personas y, remarcado abajo a la derecha, 7,75 euros cada uno."></button><figcaption><b>Dividir la cuenta</b><span>31,00 € entre 4: abajo a la derecha sale 7,75 € cada uno.</span></figcaption></figure>
       <figure><button type="button" class="ampliar"><img src="img/tpv-pagar.jpg?2" width="1600" height="1280" loading="lazy" alt="Ventana «¿Cómo pagas?» con tres botones: saldo, efectivo y tarjeta."></button><figcaption><b>Pagar</b><span>Con saldo, en efectivo o con tarjeta.</span></figcaption></figure>
       <figure><button type="button" class="ampliar"><img src="img/tpv-cuenta.jpg?2" width="1600" height="1280" loading="lazy" alt="Mi cuenta: saldo del socio, últimos movimientos y próximas reservas."></button><figcaption><b>Mi cuenta</b><span>El socio ve su saldo, sus movimientos y sus reservas.</span></figcaption></figure>
-      <figure><button type="button" class="ampliar"><img src="img/tpv-clave.jpg?2" width="1600" height="1280" loading="lazy" alt="Ventana para cambiar la contraseña con un teclado de números."></button><figcaption><b>Contraseña</b><span>Cada socio cambia su contraseña cuando quiere.</span></figcaption></figure>
-      <figure><button type="button" class="ampliar"><img src="img/tpv-grande.jpg?2" width="1600" height="1280" loading="lazy" alt="La misma TPV con la letra y los botones más grandes."></button><figcaption><b>Letra grande</b><span>Con la lupa, todo más grande. La TPV recuerda el tamaño de cada socio.</span></figcaption></figure>
       <figure><button type="button" class="ampliar"><img src="img/tpv-reservas.jpg?2" width="1600" height="1280" loading="lazy" alt="Calendario de reservas de la TPV con la ocupación de cada día en colores."></button><figcaption><b>Reservas</b><span>De un vistazo, qué días hay gente.</span></figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- FUNCIONES -->
-<section class="seccion" id="funciones">
-  <div class="envoltorio">
-    <div class="cabeza">
-      <span class="antetitulo">Funciones</span>
-      <h2>Todo el txoko en un solo sitio</h2>
-    </div>
-    <div class="tarjetas">
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-touch"/></svg></div><h3>TPV táctil</h3><p>Cada consumición es un botón grande con su dibujo y su precio. El ticket se ve como en una pizarra.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-receipt"/></svg></div><h3>Cantidades con números grandes</h3><p>Tocas la bebida, pones cuántas y listo.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-users"/></svg></div><h3>Dividir la cuenta</h3><p>Entre los de la mesa: 31 € entre 4 son 7,75 € cada uno.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-zoom"/></svg></div><h3>Botones a tu medida</h3><p>Cuatro tamaños de letra y botones: cada socio elige el suyo y la TPV lo recuerda.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-key"/></svg></div><h3>Llave o clave</h3><p>El socio entra con su llave NFC o con su número y su contraseña.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Cambiar la contraseña</h3><p>Cada socio la cambia en la TPV, sin pedírselo a la junta.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-screens"/></svg></div><h3>Multipuesto</h3><p>Varias TPV a la vez, cada una con su nombre.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-printer"/></svg></div><h3>Multiimpresora</h3><p>Cada puesto imprime el ticket en su impresora.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-wallet"/></svg></div><h3>Saldo del socio</h3><p>Se paga con saldo, en efectivo o con tarjeta. El saldo se recarga en la propia TPV.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-wallet"/></svg></div><h3>Traspaso de saldo entre socios</h3><p>Un socio le pasa parte de su saldo a otro desde la TPV, si la sociedad lo activa.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-phone"/></svg></div><h3>TPV Móvil</h3><p>Apunta en la mesa con el teléfono y ve en la TPV lo consumido.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-receipt"/></svg></div><h3>Ticket guardado</h3><p>Apuntas artículos y sales. A la vuelta sigues apuntando más artículos donde lo dejaste.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-chart"/></svg></div><h3>Mi cuenta</h3><p>Cada socio ve su saldo, sus tickets y sus ingresos.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-flag"/></svg></div><h3>Avisar de una pérdida</h3><p>Se rompe una botella: el socio lo avisa en la TPV y la junta lo ve.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-calendar"/></svg></div><h3>Reservas</h3><p>Día, franja, comensales y servicios como el horno o la freidora, sin que se pisen.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-phone"/></svg></div><h3>Reservas online</h3><p>El socio reserva desde casa, con el móvil o el ordenador.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-house"/></svg></div><h3>Panel de la junta</h3><p>Socios, dinero, almacén y ajustes, todo en un solo sitio.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-backup"/></svg></div><h3>Copias de seguridad</h3><p>Una copia diaria automática.</p></article>
-      <article class="tarjeta"><div class="icono"><svg aria-hidden="true"><use href="#i-broom"/></svg></div><h3>Limpieza</h3><p>Quien limpia ficha con un QR. Cada mes, el resumen de sus horas.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- TPV MÓVIL -->
-<section class="seccion arena" id="tpv-movil">
-  <div class="envoltorio">
-    <div>
-      <span class="antetitulo">TPV Móvil</span>
-      <h2>Apunta desde la mesa</h2>
-      <p>En la cena apuntas 3 cañas y un vino desde el teléfono. Al acabar vas a la TPV y ahí ves todo lo consumido, listo para pagar.</p>
-      <ul class="lista-ok">
-        <li>Se abre con un código QR, sin instalar nada.</li>
-        <li>Entras con tu DNI, tu contraseña y un código que te llega por correo o WhatsApp.</li>
-        <li>Funciona con la wifi de la sociedad.</li>
-        <li>Se paga siempre en la TPV: desde el móvil no se mueve dinero.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- RESERVAS ONLINE -->
-<section class="seccion" id="reservas-online">
-  <div class="envoltorio dos">
-    <div>
-      <span class="antetitulo">Reservas online</span>
-      <h2>Reservar desde casa</h2>
-      <ul class="lista-ok">
-        <li>El socio entra con su DNI y su número y contraseña de la TPV.</li>
-        <li>Ve su saldo, si la sociedad lo activa.</li>
-        <li>El ordenador del txoko confirma cada reserva con las mismas reglas.</li>
-        <li>Si se va internet, las solicitudes esperan: no se pierde ninguna.</li>
-        <li>La web no guarda ni el DNI ni la contraseña.</li>
-      </ul>
-    </div>
-    <div class="moviles">
-      <div class="movil-marco"><button type="button" class="ampliar"><img src="img/movil-entrada.jpg" width="780" height="1688" loading="lazy" alt="Entrada de la web de reservas: DNI, y número de socio y contraseña juntos."></button></div>
-      <div class="movil-marco"><button type="button" class="ampliar"><img src="img/movil-servicios.jpg" width="780" height="1688" loading="lazy" alt="Nueva reserva, paso de servicios: libres en verde y ocupados en rojo."></button></div>
-      <div class="movil-marco"><button type="button" class="ampliar"><img src="img/movil-mis.jpg" width="780" height="1688" loading="lazy" alt="Mis reservas: cada reserva confirmada, con Editar y Anular."></button></div>
-    </div>
-  </div>
-</section>
-
 <!-- PREGUNTAS -->
-<section class="seccion arena" id="preguntas">
+<section class="seccion" id="preguntas">
   <div class="envoltorio">
     <div class="cabeza">
       <span class="antetitulo">Preguntas</span>
       <h2>Lo que suelen preguntar</h2>
     </div>
     <div class="preguntas">
-      <details><summary>¿Qué es txokoPay?</summary><p>Un programa para gestionar una sociedad gastronómica o txoko. Los socios apuntan lo que consumen, pagan y reservan; la junta lleva los socios, el dinero, el almacén y la limpieza.</p></details>
-      <details><summary>¿Hace falta internet?</summary><p>No para la TPV ni el panel: van en el ordenador del txoko. Sí para las reservas online. La TPV Móvil necesita la wifi de la sociedad.</p></details>
+      <details><summary>¿Qué es txokoPay?</summary><p>Un programa para gestionar una sociedad gastronómica o txoko. Los socios apuntan lo que consumen, pagan y reservan en la TPV; en la Administración se llevan los socios, el dinero, el almacén y la limpieza.</p></details>
+      <details><summary>¿Hace falta internet?</summary><p>No para la TPV ni la Administración: van en el ordenador del txoko. Sí para las reservas online. La TPV Móvil necesita la wifi de la sociedad.</p></details>
       <details><summary>¿El saldo es una cuenta de banco?</summary><p>No. Es un saldo virtual que lleva el programa; no se conecta a ningún banco.</p></details>
-      <details><summary>¿Y si un socio se queda en negativo?</summary><p>La TPV no le bloquea: el saldo sale en amarillo o en rojo para la junta.</p></details>
+      <details><summary>¿Y si un socio se queda en negativo?</summary><p>La TPV no le bloquea: el saldo sale en amarillo o en rojo en la Administración.</p></details>
+      <details><summary>¿Es solo para sociedades pequeñas?</summary><p>No. Admite varias TPV a la vez, cada una con sus impresoras, varios usuarios en la Administración con sus permisos, almacén con inventario y estadísticas. Cada sociedad activa lo que necesita y lo demás no molesta.</p></details>
+      <details><summary>¿Qué hace la inteligencia artificial?</summary><p>Lee las facturas. Subes una foto o un PDF en Gastos y rellena la fecha, el proveedor, los importes y las líneas. No guarda nada sola: una persona lo mira y pulsa «Guardar».</p></details>
       <details><summary>¿Lleva las cuotas?</summary><p>Todavía no: las cuotas se llevan aparte.</p></details>
       <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que necesite tu sociedad: solo el programa, o también la TPV, la impresora, las reservas online o traer los datos del programa que usáis ahora. Escríbenos y te preparamos un presupuesto a tu medida.</p></details>
     </div>
@@ -231,13 +193,13 @@
 </section>
 
 <!-- CONTACTO -->
-<section class="seccion" id="contacto">
+<section class="seccion arena" id="contacto">
   <div class="envoltorio contacto">
     <span class="antetitulo">Contacto</span>
     <h2>Pide tu presupuesto</h2>
     <p class="intro">Escríbenos y te preparamos un presupuesto con lo que necesite tu sociedad.</p>
     <ul class="necesidades">
-      <li><svg aria-hidden="true"><use href="#i-house"/></svg><b>Programa</b><span>TPV y panel de la junta</span></li>
+      <li><svg aria-hidden="true"><use href="#i-house"/></svg><b>Programa</b><span>TPV y Administración</span></li>
       <li><svg aria-hidden="true"><use href="#i-touch"/></svg><b>Equipo TPV</b><span>Pantalla táctil para el txoko</span></li>
       <li><svg aria-hidden="true"><use href="#i-printer"/></svg><b>Impresora</b><span>Para los tickets</span></li>
       <li><svg aria-hidden="true"><use href="#i-phone"/></svg><b>Reservas online</b><span>Desde casa, con el móvil</span></li>
@@ -264,10 +226,10 @@
       <p style="margin:0">El programa de las sociedades gastronómicas.</p>
     </div>
     <ul aria-label="Secciones">
-      <li><a href="#capturas">Así se ve</a></li>
-      <li><a href="#funciones">Funciones</a></li>
-      <li><a href="#reservas-online">Reservas online</a></li>
-      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="tpv.html">TPV</a></li>
+      <li><a href="administracion.html">Administración</a></li>
+      <li><a href="index.html#preguntas">Preguntas</a></li>
+      <li><a href="index.html#contacto">Contacto</a></li>
     </ul>
     <div>
       <p style="margin:0 0 .4em"><a href="mailto:txokopay@gmail.com">txokopay@gmail.com</a> · <a href="https://www.instagram.com/txokopay/" target="_blank" rel="noopener">Instagram</a></p>
